@@ -28,7 +28,11 @@ subprojects {
 
     mavenPublishing {
         publishToMavenCentral(SonatypeHost.S01, automaticRelease = true)
-        signAllPublications()
+        if (providers.gradleProperty("signing.keyId").isPresent ||
+            System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey") != null
+        ) {
+            signAllPublications()
+        }
         pom {
             name.set("Fal Client Library")
             description.set("A Client library for fal.ai APIs")
